@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-black text-white text-center p-20">
+    <h1 class="text-3xl font-bold mb-5 text-blue-500">DeepFake Guard AI</h1>
+    <div class="bg-gray-900 p-10 rounded-xl border border-blue-500 inline-block">
+        <input type="file" id="pic" accept="image/*" capture="camera" class="mb-5">
+        <br>
+        <button onclick="check()" class="bg-blue-600 px-10 py-3 rounded-full font-bold">SCAN NOW</button>
+        <h2 id="res" class="mt-10 text-2xl text-green-400"></h2>
+    </div>
+    <script>
+        async function check() {
+            document.getElementById('res').innerText = "Analyzing Face...";
+            const response = await fetch('/analyze', {method:'POST'});
+            const data = await response.json();
+            setTimeout(() => { document.getElementById('res').innerText = data.message; }, 1500);
+        }
+    </script>
+</body>
+</html>
